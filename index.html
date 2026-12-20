@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour ma patate préférée ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(140deg,#071d25,#075b42,#102b32);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  animation: fall linear infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+section {
+  min-height: 100vh;
+  padding: 60px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 22px;
+  border: 1px solid #d8c47c;
+  border-radius: 22px;
+  background: #092b28e8;
+  box-shadow: 0 0 35px #d8c47c44;
+}
+
+h1, h2 {
+  color: #f5d77b;
+}
+
+.logo {
+  font-size: 75px;
+  margin: 15px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+button {
+  background: #e7c66d;
+  color: #173c30;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.small {
+  color: #e9dba7;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section id="accueil">
+  <div class="card">
+    <div class="logo">🎄</div>
+    <h1>Joyeux Noël !</h1>
+    <p>
+      Une petite surprise spécialement
+      pour ma patate préférée...
+    </p>
+    <p>Tu es prête ? 👀</p>
+
+    <button onclick="go('cadeau')">
+      🎁 Ouvrir ton cadeau
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="cadeau">
+  <div class="card">
+    <div class="logo">🥔</div>
+    <h1>MA PATATE PRÉFÉRÉE !</h1>
+
+    <p>
+      Ma patate préférée, qui n'est pas une frite
+      mais qui en fait la taille ! 😂
+    </p>
+
+    <p>
+      Oui, oui, c'est bien de toi que je parle !
+    </p>
+
+    <button onclick="go('voeux')">
+      Continuer la surprise ✨
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="voeux">
+  <div class="card">
+    <div class="logo">🎮</div>
+    <h1>Mes vœux pour toi</h1>
+
+    <p>
+      Je te souhaite une joyeuse fête remplie
+      de beaux moments, de bonheur
+      et de games Roblox !
+    </p>
+
+    <p><strong>FORCEEEEE ! 😂❤️</strong></p>
+
+    <button onclick="go('message')">
+      La suite... ❤️
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="message">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Un petit mot sérieux...</h1>
+
+    <p>
+      Ta présence dans ma vie a beaucoup changé
+      et je le pense sincèrement.
+    </p>
+
+    <p>
+      Je me sens moins seul.
+    </p>
+
+    <p>
+      J'ai envie de toujours rentrer tôt
+      pour pouvoir te parler.
+    </p>
+
+    <button onclick="go('fin')">
+      Encore une dernière chose...
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="fin">
+  <div class="card">
+    <div class="logo">🎄❤️</div>
+    <h1>Merci d'avoir existé !</h1>
+
+    <p>
+      Merci pour ta présence,
+      pour les conversations,
+      pour les moments partagés.
+    </p>
+
+    <p>
+      Reste longtemps à mes côtés.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <h2>Joyeux Noël, ma patate !</h2>
+
+    <p class="small">
+      Une petite attention pour une personne qui compte.
+    </p>
+
+    <button onclick="go('accueil')">
+      ↻ Recommencer
+    </button>
+  </div>
+</section>
+
+<script>
+
+// Navigation entre les pages
+function go(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// Flocons animés
+for(let i=0;i<45;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.textContent="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(4+Math.random()*7)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+  s.style.fontSize=(10+Math.random()*15)+"px";
+  document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
